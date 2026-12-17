@@ -1,16 +1,15 @@
 import React from "react"
 import type { Metadata, Viewport } from "next"
-import { IBM_Plex_Mono } from "next/font/google"
+import localFont from "next/font/local"
 import { cookies } from "next/headers"
 import Script from "next/script"
 import { ThemeProvider } from "@next-hat/ui/components/theme-provider"
 import { parseTheme, THEME_COOKIE_NAME } from "@next-hat/ui/lib/theme"
 
+import { serializeJsonLd, siteMetadata, siteSchema } from "@/lib/seo"
 import { RegistryFooter } from "@/components/registry-footer"
 import { RegistryHeader } from "@/components/registry-header"
-import { serializeJsonLd, siteMetadata, siteSchema } from "@/lib/seo"
 
-import "@next-hat/ui/styles/globals.css"
 import "./brand.css"
 
 export const metadata: Metadata = siteMetadata
@@ -21,13 +20,21 @@ export const viewport: Viewport = {
   colorScheme: "light dark",
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#0b0b0b" },
+    { media: "(prefers-color-scheme: dark)", color: "#000000" },
   ],
 }
 
-const font = IBM_Plex_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
+const font = localFont({
+  src: [
+    {
+      path: "../public/fonts/ibm-plex-mono-latin-400-normal.woff",
+      weight: "400",
+    },
+    {
+      path: "../public/fonts/ibm-plex-mono-latin-600-normal.woff",
+      weight: "600",
+    },
+  ],
   variable: "--font-ibm-plex-mono",
 })
 
@@ -62,11 +69,7 @@ export default async function RootLayout({
             Skip to content
           </a>
           <RegistryHeader />
-          <main
-            id="main-content"
-            tabIndex={-1}
-            className="mt-16 w-full flex-1"
-          >
+          <main id="main-content" tabIndex={-1} className="mt-16 w-full flex-1">
             {children}
           </main>
           <RegistryFooter />

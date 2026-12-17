@@ -1,6 +1,6 @@
 "use client"
 
-import Link from "next/link"
+import { usePathname } from "next/navigation"
 import {
   PublicHeader,
   PublicHeaderBrand,
@@ -20,26 +20,41 @@ import {
 import { HiOutlineBars3 } from "react-icons/hi2"
 
 const links = [
-  { title: "Registry", href: "/", current: true },
+  { title: "Catalog", href: "/", current: true },
   { title: "Documentation", href: "https://docs.next-hat.com" },
-  { title: "Next Hat", href: "https://next-hat.com" },
+  { title: "Learn", href: "https://learn.next-hat.com" },
+  { title: "Console", href: "https://next-hat.com/console" },
 ]
 
 export function RegistryHeader() {
+  const pathname = usePathname()
+  const isCatalog = pathname === "/" || /^\/v[\d.]+$/.test(pathname)
   return (
     <PublicHeader
       position="fixed"
-      brand={<PublicHeaderBrand section="Registry" />}
+      brand={
+        <PublicHeaderBrand homeHref="https://next-hat.com" section="Registry" />
+      }
     >
       <PublicHeaderNavigation aria-label="Main navigation" className="md:flex">
         {links.map(({ title, href, current }) => (
-          <PublicHeaderLink key={href} href={href} active={current}>
+          <PublicHeaderLink
+            key={href}
+            href={href}
+            active={current && isCatalog}
+            prefetch={false}
+            onNavigate={(event) => {
+              // The custom server supplies the catalog through a document rewrite.
+              event.preventDefault()
+              window.location.assign(href)
+            }}
+          >
             {title}
           </PublicHeaderLink>
         ))}
       </PublicHeaderNavigation>
       <div className="flex items-center gap-2">
-        <ThemeSwitcher variant="ghost" />
+        <ThemeSwitcher variant="ghost" className="size-11" />
         <Sheet>
           <SheetTrigger asChild>
             <Button
@@ -64,13 +79,13 @@ export function RegistryHeader() {
             >
               {links.map(({ title, href, current }) => (
                 <SheetClose asChild key={href}>
-                  <Link
+                  <a
                     href={href}
-                    aria-current={current ? "page" : undefined}
+                    aria-current={current && isCatalog ? "page" : undefined}
                     className="flex min-h-12 items-center rounded-md px-3 text-lg hover:bg-accent aria-[current=page]:bg-accent aria-[current=page]:font-semibold"
                   >
                     {title}
-                  </Link>
+                  </a>
                 </SheetClose>
               ))}
             </nav>

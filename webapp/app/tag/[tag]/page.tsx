@@ -1,19 +1,12 @@
 import type { Metadata } from "next"
-import Link from "next/link"
 import { notFound } from "next/navigation"
 import { Badge } from "@next-hat/ui/components/ui/badge"
-import { Button } from "@next-hat/ui/components/ui/button"
-import { ArrowLeft, ArrowUpRight, BookOpen } from "lucide-react"
+import { ArrowLeft } from "lucide-react"
 
+import { pageMetadata, pageSchema, serializeJsonLd, tagSeo } from "@/lib/seo"
 import SearchableList, {
   type StatefileItem,
 } from "@/components/searchable-list"
-import {
-  pageMetadata,
-  pageSchema,
-  serializeJsonLd,
-  tagSeo,
-} from "@/lib/seo"
 
 type PageProps = {
   params: Promise<{ tag: string }>
@@ -69,51 +62,32 @@ export default async function TagPage({ params, searchParams }: PageProps) {
   if (typeof version !== "string" || !version) notFound()
   const page = tagSeo(tag, version, list)
   return (
-    <div className="registry-container flex flex-col gap-10 py-10 sm:py-14">
+    <div className="registry-container flex flex-col gap-8 py-8 sm:pb-14">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: serializeJsonLd(pageSchema(page)),
         }}
       />
-      <header className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
-        <div className="max-w-3xl space-y-4">
-          <Link
-            href={`/${version}`}
-            className="inline-flex min-h-10 items-center gap-2 rounded-sm text-sm text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
-          >
-            <ArrowLeft className="size-4" aria-hidden="true" />
-            All Statefiles
-          </Link>
-          <div className="flex flex-wrap items-center gap-4">
-            <h1 className="min-w-0 max-w-full break-words text-3xl font-semibold tracking-tight sm:text-4xl">
-              #{tag}
-            </h1>
-            <Badge variant="outline" className="h-6 font-mono">
-              Nanocl {version}
-            </Badge>
-          </div>
-          <p className="text-base leading-relaxed text-muted-foreground">
-            Explore Statefiles tagged {tag} in the Nanocl Registry.
-          </p>
-        </div>
-        <Button
-          asChild
-          variant="outline"
-          className="h-10 self-start sm:self-auto"
+      <header className="flex flex-col items-start gap-4">
+        <a
+          href={`/${version}`}
+          className="inline-flex min-h-11 items-center gap-2 rounded-sm text-sm text-muted-foreground hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring"
         >
-          <Link
-            href="https://docs.next-hat.com"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <BookOpen aria-hidden="true" />
-            Documentation
-            <ArrowUpRight aria-hidden="true" />
-          </Link>
-        </Button>
+          <ArrowLeft className="size-4" aria-hidden="true" />
+          All Statefiles
+        </a>
+        <div className="flex flex-wrap items-center gap-4">
+          <h1 className="min-w-0 max-w-full break-words text-4xl font-semibold tracking-tight sm:text-5xl">
+            <span className="text-primary">#</span>
+            {tag}
+          </h1>
+          <Badge variant="outline" className="h-6 font-mono">
+            Nanocl {version}
+          </Badge>
+        </div>
       </header>
-      <SearchableList items={list} version={version} />
+      <SearchableList key={tag} items={list} version={version} />
     </div>
   )
 }

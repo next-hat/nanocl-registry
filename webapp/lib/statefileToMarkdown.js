@@ -62,7 +62,7 @@ function statefileToMarkdown(statefile, source = "statefile.yaml") {
   if (description) {
     markdown += `## Description\n${description}\n\n`
   }
-  markdown += `## Synopsis\n\n\`\`\`sh\nnanocl state apply -s ${source} -- [--help] ARGUMENTS\nnanocl state rm -s ${source} -- [--help] ARGUMENTS\n\`\`\`\n\n`
+  markdown += renderLocally
   if (data.Args && data.Args.length > 0) {
     markdown += "## Arguments\n\n| Argument | Type | Description | Default |\n| --- | --- | --- | --- |\n"
     for (const a of data.Args) {
@@ -74,7 +74,13 @@ function statefileToMarkdown(statefile, source = "statefile.yaml") {
     }
     markdown += "\n"
   }
-  markdown += `${renderLocally}## Content\n\`\`\`yaml\n${rawYaml}\n\`\`\`\n`
+  // Keep the destructive operation out of the apply command's copy buffer.
+  markdown += "## Synopsis\n\nApply the Statefile after reviewing the rendered YAML.\n\n"
+  const args = data.Args?.length ? " -- [--help] ARGUMENTS" : ""
+  markdown += `\`\`\`sh\nnanocl state apply -s ${source}${args}\n\`\`\`\n\n`
+  markdown += "To remove the resources defined by this Statefile, use the same arguments.\n\n"
+  markdown += `\`\`\`sh\nnanocl state rm -s ${source}${args}\n\`\`\`\n\n`
+  markdown += `## Content\n\`\`\`yaml\n${rawYaml}\n\`\`\`\n`
   return markdown
 }
 

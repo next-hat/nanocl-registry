@@ -1,4 +1,4 @@
-/* Registry uses the same brand defaults and container width as the platform. */
+@import "../packages/ui/styles/globals.css";
 @source "../packages/ui";
 
 @theme inline {
@@ -7,15 +7,6 @@
 
 :root {
   --container-7xl: 90rem;
-  --primary: 17.5 88.3% 40.4%;
-  --primary-foreground: 0 0% 100%;
-  --ring: 20.5 90.2% 48.2%;
-}
-
-.dark {
-  --primary: 24.6 95% 53.1%;
-  --primary-foreground: 20 14.3% 4.1%;
-  --ring: 24.6 95% 53.1%;
 }
 
 html {
@@ -37,32 +28,10 @@ html {
   }
 }
 
-/* Match the platform's landing hero gradient and masked infrastructure grid. */
-.statefile-hero {
-  background-image: linear-gradient(
-    135deg,
-    rgba(255, 152, 0, 0.12) 0%,
-    rgba(99, 102, 241, 0.10) 50%,
-    rgba(0, 0, 0, 0.05) 100%
-  );
-}
-
-.statefile-hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background-image:
-    linear-gradient(to right, hsl(var(--border)) 1px, transparent 1px),
-    linear-gradient(to bottom, hsl(var(--border)) 1px, transparent 1px);
-  background-size: 32px 32px;
-  mask-image: radial-gradient(50% 50% at 50% 50%, black 30%, transparent 100%);
-}
-
 .registry-prose {
   color: hsl(var(--foreground));
   font-size: 0.9375rem;
-  line-height: 1.8;
+  line-height: 1.7;
   overflow-wrap: anywhere;
 }
 
@@ -79,12 +48,7 @@ html {
 }
 
 .registry-prose :is(h1, h2) {
-  font-size: 1.5rem;
-}
-
-.registry-prose h2 {
-  padding-bottom: 0.75rem;
-  border-bottom: 1px solid hsl(var(--border));
+  font-size: 1.375rem;
 }
 
 .registry-prose h3 {
@@ -92,7 +56,8 @@ html {
 }
 
 .registry-prose :is(p, ul, ol, blockquote, table) {
-  margin-block: 1rem;
+  margin-block: 0.75rem;
+  max-width: 76ch;
 }
 
 .registry-prose :is(ul, ol) {
@@ -121,6 +86,15 @@ html {
   text-decoration-thickness: 2px;
 }
 
+.registry-prose :is(h1, h2, h3, h4, h5, h6) > a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.registry-prose :is(h1, h2, h3, h4, h5, h6) > a:hover {
+  color: hsl(var(--primary));
+}
+
 .registry-prose a:focus-visible {
   outline: 2px solid hsl(var(--ring));
   outline-offset: 4px;
@@ -137,7 +111,7 @@ html {
   max-width: 100%;
   overflow-x: auto;
   margin-block: 1.5rem;
-  padding: 1.25rem;
+  padding: 1rem;
   border: 1px solid hsl(var(--border));
   border-radius: var(--radius);
   background: hsl(var(--muted));
@@ -149,7 +123,7 @@ html {
 
 .registry-prose .registry-code-block {
   max-width: 100%;
-  margin-block: 1.5rem;
+  margin-block: 1rem;
   overflow-wrap: normal;
 }
 
@@ -194,6 +168,7 @@ html {
 
 .registry-prose table {
   width: 100%;
+  max-width: none;
   min-width: 44rem;
   margin: 0;
   border-collapse: collapse;
@@ -202,7 +177,7 @@ html {
 }
 
 .registry-prose :is(th, td) {
-  padding: 1rem;
+  padding: 0.75rem 1rem;
   text-align: left;
   vertical-align: top;
 }
@@ -267,4 +242,15 @@ html {
 .registry-prose hr {
   margin-block: 2rem;
   border-color: hsl(var(--border));
+}
+
+.registry-prose [data-language="sh"] pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.registry-prose [data-slot="table-container"]:focus-within,
+.registry-prose .registry-code-block:has(pre:focus-visible) {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 3px;
 }

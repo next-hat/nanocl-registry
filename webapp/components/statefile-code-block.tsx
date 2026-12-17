@@ -1,9 +1,9 @@
 "use client"
 
 import { useEffect, useId, useRef, useState, type ReactNode } from "react"
-import { Check, Copy } from "lucide-react"
 import { Button } from "@next-hat/ui/components/ui/button"
 import { Textarea } from "@next-hat/ui/components/ui/textarea"
+import { Check, Copy } from "lucide-react"
 
 export function StatefileCodeBlock({
   code,
@@ -66,7 +66,11 @@ export function StatefileCodeBlock({
 
   const Icon = result === "copied" ? Check : Copy
   const languageLabel =
-    language === "yml" ? "YAML" : (language ?? "code").toUpperCase()
+    language === "sh"
+      ? "Shell"
+      : language === "yml"
+        ? "YAML"
+        : (language ?? "code").toUpperCase()
   const message =
     result === "copied"
       ? "Code copied to clipboard."
@@ -75,8 +79,11 @@ export function StatefileCodeBlock({
         : ""
 
   return (
-    <div className="registry-code-block min-w-0 overflow-hidden rounded-lg border border-border bg-muted">
-      <div className="flex items-center justify-between gap-4 border-b border-border bg-background/50 px-4 py-1">
+    <div
+      data-language={language}
+      className="registry-code-block min-w-0 overflow-hidden rounded-lg border border-border bg-card"
+    >
+      <div className="flex items-center justify-between gap-4 border-b border-border px-4">
         <span className="min-w-0 truncate font-mono text-xs font-medium text-muted-foreground">
           {languageLabel}
         </span>
